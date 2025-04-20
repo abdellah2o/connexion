@@ -5,8 +5,14 @@ public class Level : ScriptableObject
 {
     public int levelNumber;
 
-    public bool isConnectedToInternet;
+    public int maxDevices;
+    public int maxRouteurs;
+    public int maxSwitches;
+    public int maxConnections;
 
-    public int serverCount;
-    public int[] pcCount;
+    public int minPathLength;
+    public int maxPathLength;
+
+    public GameObject sourceComputer;
+    public GameObject targetComputer;
 }

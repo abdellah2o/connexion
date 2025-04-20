@@ -7,7 +7,7 @@ public abstract class AddressableDevice : Device
     // constructors
     
     public AddressableDevice(string deviceName, Sprite sprite, int portsCount) : base(deviceName, sprite, portsCount){
-        // constructeur déjà complété grâce à la superclass "Device"
+        // see the superclass constructor
     }
 
     // getters and setters

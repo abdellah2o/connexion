@@ -65,7 +65,7 @@ public abstract class Device
     }
 
     public bool connectDevice(Device other){
-        if (isFull()){
+        if (this.isFull()){
             Debug.Log("Impossible de brancher un nouveau port... Ils sont déjà tous branchés.");
             return false;
         }
@@ -85,7 +85,7 @@ public abstract class Device
                 Port newLocalPort = new Port("", this);
                 Port newOtherPort = new Port("", other);
 
-                ports.Add(newLocalPort);
+                this.ports.Add(newLocalPort);
                 other.GetPorts().Add(newOtherPort);
 
                 newLocalPort.Connect(newOtherPort);

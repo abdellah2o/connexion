@@ -7,6 +7,11 @@ public class TeacherScript : MonoBehaviour
     public GameObject teacherInteractText;
     private bool playerInRange = false;
 
+    [SerializeField]
+    private GameObject teacherPanel;
+
+    private GameObject player;
+
     void OnTriggerEnter2D(Collider2D collision)
     {
         playerInRange = true;
@@ -23,10 +28,19 @@ public class TeacherScript : MonoBehaviour
         }
     }
 
+    void Start()
+    {
+        player = GameObject.FindGameObjectWithTag("Player");
+    }
+
     void Update()
     {
         if (playerInRange && Input.GetKeyDown(KeyCode.E)){
-            Debug.Log("interaction");
+            teacherPanel.SetActive(!teacherPanel.activeSelf);
+            teacherInteractText.SetActive(!teacherPanel.activeSelf);
+
+            player.GetComponent<PlayerMovement>().enabled = !teacherPanel.activeSelf;
+            player.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
         }
     }
 }
