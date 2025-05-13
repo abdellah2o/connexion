@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -11,6 +12,7 @@ public class TeacherScript : MonoBehaviour
     private GameObject teacherPanel;
 
     private GameObject player;
+    public GameObject manager;
 
     void OnTriggerEnter2D(Collider2D collision)
     {
@@ -23,7 +25,7 @@ public class TeacherScript : MonoBehaviour
     void OnTriggerExit2D(Collider2D collision)
     {
         playerInRange = false;
-        if(collision.CompareTag("Player")){
+        if(collision.CompareTag("Player") && teacherInteractText != null){
             teacherInteractText.SetActive(false);
         }
     }
@@ -31,6 +33,7 @@ public class TeacherScript : MonoBehaviour
     void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player");
+        manager = GameObject.FindGameObjectWithTag("GameController");
     }
 
     void Update()
@@ -38,6 +41,15 @@ public class TeacherScript : MonoBehaviour
         if (playerInRange && Input.GetKeyDown(KeyCode.E)){
             teacherPanel.SetActive(!teacherPanel.activeSelf);
             teacherInteractText.SetActive(!teacherPanel.activeSelf);
+
+            if (teacherPanel.activeInHierarchy)
+            {
+                GameObject canva = GameObject.FindGameObjectWithTag("Canva");
+                if (canva.GetComponent<ButtonEvents>().sentenceDialogue.text == "")
+                {
+                    canva.GetComponent<ButtonEvents>().ChangeSentence("Bonjour, quel bon vent vous amène ?");
+                }
+            }
 
             player.GetComponent<PlayerMovement>().enabled = !teacherPanel.activeSelf;
             player.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
