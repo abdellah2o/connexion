@@ -11,8 +11,8 @@ public class ButtonEvents : MonoBehaviour
 
     public TMP_Text sentenceDialogue;
     
-    public void LoadLevelScene(){
-        SceneManager.LoadScene("LevelScene");
+    public void LoadLevelScene(string levelName){
+        SceneManager.LoadScene(levelName);
     }
 
     public void LoadLevelSelection(){
