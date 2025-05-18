@@ -1,8 +1,7 @@
 using TMPro;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
-public class LevelButton : MonoBehaviour
+public class LevelButton : ButtonEvents
 {
     private static int compteur = 1;
     public int levelButtonId;
@@ -13,9 +12,12 @@ public class LevelButton : MonoBehaviour
         gameObject.GetComponentInChildren<TMP_Text>(true).text = levelButtonId.ToString();
     }
 
-    public void LoadLevel()
+    public override void LoadLevelScene()
     {
-        SceneManager.LoadScene(levelButtonId.ToString());
-    }
+        base.LoadLevelScene();
 
+        LevelManager levelManager = GameObject.FindGameObjectWithTag("GameController").GetComponent<LevelManager>();
+        levelManager.levelButtonSelected = gameObject;
+        levelManager.level = Resources.Load<Level>("Levels/" + levelManager.levelButtonSelected.GetComponentInChildren<TMP_Text>().text);
+    }
 }

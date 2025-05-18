@@ -2,7 +2,6 @@ using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.UI;
 
 public class ButtonEvents : MonoBehaviour
 {
@@ -11,8 +10,8 @@ public class ButtonEvents : MonoBehaviour
 
     public TMP_Text sentenceDialogue;
     
-    public void LoadLevelScene(string levelName){
-        SceneManager.LoadScene(levelName);
+    public virtual void LoadLevelScene(){
+        SceneManager.LoadScene("LevelScene");
     }
 
     public void LoadLevelSelection(){

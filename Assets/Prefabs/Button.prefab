@@ -174,7 +174,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 150, y: 150}
+  m_SizeDelta: {x: 200, y: 200}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5429680263455717428
 CanvasRenderer:
@@ -259,8 +259,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 2505177877755579410}
-        m_TargetAssemblyTypeName: LevelButton, Assembly-CSharp
-        m_MethodName: LoadLevel
+        m_TargetAssemblyTypeName: ButtonEvents, Assembly-CSharp
+        m_MethodName: LoadLevelScene
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -282,4 +282,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73f8e301d091f704b8393fd1aa26c8b3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  welcomeUI: {fileID: 0}
+  levelSelectionUI: {fileID: 0}
+  sentenceDialogue: {fileID: 0}
   levelButtonId: 0
