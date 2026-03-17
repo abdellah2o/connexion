@@ -6,7 +6,6 @@ public abstract class Device
     // attributes
 
     private string deviceName;
-    private Sprite sprite;
 
     public static int idCounter = 0;
     private int deviceId;
@@ -16,40 +15,46 @@ public abstract class Device
 
     // constructor
 
-    public Device(string deviceName, Sprite sprite, int portsCount){
+    public Device(string deviceName, int portsCount)
+    {
         this.deviceName = deviceName;
-        this.sprite = sprite;
         this.ports = new List<Port>();
         this.portsCount = portsCount;
+
+        for (int i = 0; i < portsCount; i++)
+        {
+            this.ports.Add(new Port("", this));
+        }
 
         deviceId = ++idCounter;
     }
 
     // getters and setters
 
-    public string GetDeviceName(){
+    public string GetDeviceName()
+    {
         return deviceName;
     }
 
-    public Sprite GetSprite(){
-        return sprite;
-    }
-
-    public int GetDeviceId(){
+    public int GetDeviceId()
+    {
         return deviceId;
     }
 
-    public List<Port> GetPorts(){
+    public List<Port> GetPorts()
+    {
         return ports;
     }
 
-    public int GetPortsCount(){
+    public int GetPortsCount()
+    {
         return portsCount;
     }
 
     // other methods
 
-    public bool isConnectedTo(Device other){
+    public bool isConnectedTo(Device other)
+    {
         foreach (Port port in ports)
         {
             if (port.GetConnectedPort().GetParentDevice() == other)
@@ -59,13 +64,16 @@ public abstract class Device
         }
         return false;
     }
-    
-    public bool isFull(){
+
+    public bool isFull()
+    {
         return ports.Count >= portsCount;
     }
 
-    public bool connectDevice(Device other){
-        if (this.isFull()){
+    public bool connectDevice(Device other)
+    {
+        if (this.isFull())
+        {
             Debug.Log("Impossible de brancher un nouveau port... Ils sont déjà tous branchés.");
             return false;
         }
@@ -74,7 +82,8 @@ public abstract class Device
             Debug.Log("Impossible de brancher sur l'autre machine... Ses ports sont tous occupés");
             return false;
         }
-        else {
+        else
+        {
             if (this.isConnectedTo(other))
             {
                 Debug.Log("Ces appareils sont déjà connectés...");
@@ -93,5 +102,10 @@ public abstract class Device
                 return true;
             }
         }
+    }
+
+    public override string ToString()
+    {
+        return deviceName + " avec " + portsCount + " ports.";
     }
 }

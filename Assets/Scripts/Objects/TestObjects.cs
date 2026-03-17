@@ -5,15 +5,15 @@ public class TestObjects : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        Routeur routeur = new Routeur(null, 2);
-        Switch s = new Switch(null, 5);
-        Computer computer1 = new Computer(null);
-        Computer computer2 = new Computer(null);
-        Computer computer3 = new Computer(null);
-        Computer computer4 = new Computer(null);
+        Routeur routeur = new Routeur(2);
+        Switch s = new Switch(5);
+        Computer computer1 = new Computer();
+        Computer computer2 = new Computer();
+        Computer computer3 = new Computer();
+        Computer computer4 = new Computer();
         
-        Routeur externe = new Routeur(null, 2);
-        Computer admin = new Computer(null);
+        Routeur externe = new Routeur(2);
+        Computer admin = new Computer();
 
         routeur.connectDevice(s);
         s.connectDevice(computer1);

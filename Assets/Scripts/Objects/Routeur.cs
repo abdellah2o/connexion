@@ -5,7 +5,13 @@ public class Routeur : AddressableDevice
 {
     // constructor
 
-    public Routeur(Sprite sprite, int portCount) : base("Routeur", sprite, portCount){
+    public Routeur(int portCount) : base("Routeur", portCount)
+    {
         // see the superclass constructor
+    }
+
+    public override string ToString()
+    {
+        return base.ToString();
     }
 }

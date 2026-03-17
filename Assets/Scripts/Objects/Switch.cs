@@ -5,9 +5,12 @@ public class Switch : Device
 {
     // constructor
     
-    public Switch(Sprite sprite, int portsCount) : base("Switch", sprite, portsCount){
+    public Switch(int portsCount) : base("Switch", portsCount){
         // see the superclass constructor
     }
 
-    
+    public override string ToString()
+    {
+        return base.ToString();
+    }
 }

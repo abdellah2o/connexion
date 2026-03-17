@@ -5,20 +5,23 @@ using UnityEngine;
 public abstract class AddressableDevice : Device
 {
     // constructors
-    
-    public AddressableDevice(string deviceName, Sprite sprite, int portsCount) : base(deviceName, sprite, portsCount){
+
+    public AddressableDevice(string deviceName, int portsCount) : base(deviceName, portsCount)
+    {
         // see the superclass constructor
     }
 
     // getters and setters
-    
-    public void SetIpAddress(string newIP, int i){
+
+    public void SetIpAddress(string newIP, int i)
+    {
         this.GetPorts()[i].SetIpAddress(newIP);
     }
 
     // other methods
 
-    public bool haveValidIpAddress(int index){
+    public bool haveValidIpAddress(int index)
+    {
         // variable index is the index of the Port we work on, in the ports List
         string ip = this.GetPorts()[index].GetIpAddress();
 
@@ -26,7 +29,7 @@ public abstract class AddressableDevice : Device
         {
             return false;
         }
-        
+
         int j = 0;
         string segment;
         for (int i = 0; i < 4; i++)
@@ -48,7 +51,8 @@ public abstract class AddressableDevice : Device
             }
 
             int segmentValue = int.Parse(segment);
-            if (segmentValue > 255 || segmentValue < 0) {
+            if (segmentValue > 255 || segmentValue < 0)
+            {
                 return false;
             }
 
@@ -60,10 +64,15 @@ public abstract class AddressableDevice : Device
                 }
                 j++;
             }
-            
+
         }
 
         return true;
+    }
+
+    public override string ToString()
+    {
+        return base.ToString();
     }
 
 }
