@@ -1,13 +1,14 @@
 using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class ConfigureMachine : MonoBehaviour
 {
     [SerializeField] private Toolbar toolbar;
     [SerializeField] private GameObject network;
-    [SerializeField] private GameObject textIP;
-    [SerializeField] private TMP_Text textPortsCount;
+    [SerializeField] private TMP_InputField textIP;
+    [SerializeField] private TMP_InputField textPortsCount;
 
     public void AddDevice()
     {
@@ -16,19 +17,20 @@ public class ConfigureMachine : MonoBehaviour
 
         if (toolbar.deviceTypeMessage == "Computer")
         {
-            instance.GetComponent<ComputerDevice>().computer.SetIpAddress(textIP.GetComponent<TMP_Text>().text);
+            instance.GetComponent<ComputerDevice>().computer.SetIpAddress(textIP.text);
         }
         else if (toolbar.deviceTypeMessage == "Routeur")
         {
-            instance.GetComponent<RouteurDevice>().routeur = new Routeur(int.Parse(textPortsCount.GetComponent<TMP_Text>().text));
+            instance.GetComponent<RouteurDevice>().routeur = new Routeur(int.Parse(textPortsCount.text.Trim()));
         }
         else if (toolbar.deviceTypeMessage == "Switch")
         {
+            Debug.Log("text : " + textPortsCount.text + "; type : " + textPortsCount.text.GetType());
             instance.GetComponent<SwitchDevice>().mySwitch = new Switch(int.Parse(textPortsCount.text));
         }
 
-        textIP.GetComponent<TMP_Text>().text = "";
-        textPortsCount.GetComponent<TMP_Text>().text = "";
+        textIP.text = "";
+        textPortsCount.text = "";
 
         print(instance.ToString());
 
