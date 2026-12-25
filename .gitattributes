@@ -1,4 +1,8 @@
 # Auto detect text files and perform LF normalization
 * text=auto
 
-Assets/TextMesh?Pro/* linguist-vendored
+# Ne pas inclure les shaders Unity dans les statistiques de langages GitHub
+*.shader linguist-detectable=false
+*.hlsl linguist-detectable=false
+*.hlslinc linguist-detectable=false
+*.cginc linguist-detectable=false
