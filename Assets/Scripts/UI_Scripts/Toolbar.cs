@@ -23,9 +23,10 @@ public class Toolbar : MonoBehaviour
 
     public void ClickAddDeviceButton(string deviceType)
     {
+        // Debug.Log(network.transform.childCount - 1);
         if (!configurePanel.activeInHierarchy)
         {
-            if (network.transform.childCount < levelManager.level.maxDevices)
+            if (network.transform.childCount - 1 < levelManager.level.maxDevices)
             {
                 configurePanel.SetActive(true);
             }
@@ -45,6 +46,11 @@ public class Toolbar : MonoBehaviour
         }
 
         deviceTypeMessage = deviceType;
+    }
+
+    public void ClickAddCable()
+    {
+        deviceTypeMessage = "Cable";
     }
 
     void Update()

@@ -10,6 +10,8 @@ public class ConfigureMachine : MonoBehaviour
     [SerializeField] private TMP_InputField textIP;
     [SerializeField] private TMP_InputField textPortsCount;
 
+    [SerializeField] private GameObject cablePrefab;
+
     public void AddDevice()
     {
         GameObject gameObjectDevice = Resources.Load<GameObject>("Prefabs/" + toolbar.deviceTypeMessage);
@@ -36,5 +38,15 @@ public class ConfigureMachine : MonoBehaviour
 
         gameObject.SetActive(false);
 
+    }
+
+    public void AddCable()
+    {
+        // Empty GameObject which contains every cable on the scene
+        Transform cables = network.transform.Find("Cables");
+
+        GameObject cable = Instantiate(cablePrefab, network.transform);
+        cable.transform.SetParent(cables);
+        
     }
 }
